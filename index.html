@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Historia de MORENZ - Imprenta y Publicidad</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+    <style>
+        :root {
+            --color-principal: #000000; 
+            --color-secundario: #FFFFFF; 
+            --color-acento: #4F382E; 
+            --color-fondo-claro: #EBEBEB;
+            --color-patron-puntos: #666; 
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--color-secundario);
+            color: var(--color-principal);
+            overflow-x: hidden;
+        }
+
+        .header {
+            background-color: var(--color-principal);
+            color: var(--color-secundario);
+            text-align: center;
+            padding-top: 50px; 
+            position: relative;
+        }
+
+        .logo-z {
+            font-size: 200px;
+            font-weight: bold;
+            line-height: 0.5;
+            letter-spacing: 50px;
+            opacity: 0.1; 
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            overflow: hidden;
+        }
+
+        .logo-text {
+            font-family: 'Times New Roman', serif;
+            font-size: 38px;
+            letter-spacing: 12px;
+            font-weight: normal;
+            margin-bottom: 20px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .nav-bar {
+            background-color: var(--color-principal);
+            display: flex;
+            justify-content: center;
+            border-top: 2px solid var(--color-secundario);
+            border-bottom: 2px solid var(--color-secundario);
+            padding: 10px 0;
+        }
+
+        .nav-link {
+            color: var(--color-secundario);
+            text-decoration: none;
+            padding: 0 20px;
+            font-size: 14px;
+            letter-spacing: 2px;
+        }
+    
+        .services-section {
+            padding: 50px 10%;
+            background-color: var(--color-secundario); 
+            position: relative;
+            min-height: 800px;
+        }
+
+        .service-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+        }
+
+        .service-card {
+            background-color: var(--color-fondo-claro);
+            padding: 20px;
+            border: 1px solid var(--color-patron-puntos);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            position: relative;
+            min-height: 250px;
+        }
+
+        .card-header {
+            font-size: 24px;
+            font-weight: bold;
+            color: var(--color-principal);
+            margin-bottom: 10px;
+        }
+
+        .card-description {
+            font-size: 14px;
+            color: #333;
+            margin-bottom: 20px;
+        }
+        
+        .card-image-box {
+            width: 80px;
+            height: 80px;
+            border: 1px solid var(--color-principal);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 12px;
+            float: right;
+            margin-left: 15px;
+            background-color: var(--color-secundario);
+        }
+
+        .card-footer {
+            position: absolute;
+            bottom: 20px;
+            left: 20px;
+            font-weight: bold;
+            font-size: 16px;
+            color: var(--color-principal);
+        }
+
+        .section-title {
+            font-size: 48px;
+            margin-bottom: 40px;
+            font-family: 'Times New Roman', serif;
+            position: relative;
+            z-index: 5;
+        }
+        
+        .background-pattern {
+            position: absolute;
+            top: 0;
+            right: 0;
+            bottom: 0;
+            left: 0;
+            height: 100%;
+            background-image: conic-gradient(from 45deg at 50% 50%, var(--color-patron-puntos) 0 90deg, transparent 90deg 360deg), 
+                              linear-gradient(to right, transparent 1px, transparent 1px);
+            background-size: 40px 40px; 
+            opacity: 0.2; 
+            z-index: 1;
+        }
+
+        .hero-section {
+            padding: 50px 10%;
+            position: relative;
+            background-color: var(--color-secundario); 
+            min-height: 600px;
+        }
+        
+        .hero-content {
+            max-width: 650px;
+            position: relative;
+            z-index: 5;
+        }
+
+        .cta-button {
+            background-color: var(--color-principal);
+            color: var(--color-secundario);
+            border: none;
+            padding: 15px 50px;
+            font-size: 20px;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            transition: background-color 0.3s;
+        }
+        
+        .cta-button:hover {
+             background-color: #333;
+        }
+
+        .about-section {
+            background-color: var(--color-fondo-claro);
+            padding: 80px 10%;
+            position: relative;
+            min-height: 500px;
+        }
+
+        .history-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            position: relative;
+            z-index: 5;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .history-text {
+            line-height: 1.8;
+            font-size: 16px;
+            text-align: justify;
+        }
+
+        .history-text strong {
+            font-weight: bold;
+            color: var(--color-acento);
+        }
+
+        .data-box {
+            background-color: var(--color-principal);
+            color: var(--color-secundario);
+            padding: 30px;
+            text-align: center;
+            border: 5px solid var(--color-acento);
+        }
+        
+        .data-item {
+            margin-bottom: 25px;
+        }
+
+        .data-label {
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            opacity: 0.7;
+            margin-bottom: 5px;
+        }
+
+        .data-value {
+            font-size: 28px;
+            font-weight: bold;
+            font-family: 'Times New Roman', serif;
+        }
+
+        .portfolio-section {
+            background-color: var(--color-fondo-claro); 
+            padding: 80px 10%;
+            position: relative;
+        }
+
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            position: relative;
+            z-index: 5;
+        }
+
+        .portfolio-item {
+            height: 250px;
+            background-color: var(--color-principal);
+            color: var(--color-secundario);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 18px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            border: 5px solid var(--color-acento);
+            overflow: hidden;
+            position: relative;
+            background-size: cover;
+            background-position: center;
+            transition: transform 0.3s;
+        }
+
+        .portfolio-item:hover {
+            transform: scale(1.03);
+            cursor: pointer;
+        }
+        
+        .portfolio-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(0, 0, 0, 0.4);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .item-branding { background-color: #333; }
+        .item-tarjetas { background-color: #555; }
+        .item-ads { background-color: #777; }
+        .item-eventos { background-color: #999; }
+        .item-granformato { background-color: #bbb; }
+        .item-papeleria { background-color: #ccc; }
+
+        .contact-section {
+            padding: 50px 10%;
+            background-color: var(--color-secundario); 
+            position: relative;
+            min-height: 600px;
+        }
+        
+        .contact-content {
+            position: relative;
+            z-index: 5;
+            max-width: 900px;
+            background-color: rgba(102, 102, 102, 0.7); 
+            padding: 50px;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 40px;
+            color: var(--color-secundario);
+            text-align: center;
+        }
+        
+        .contact-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px 0;
+        }
+        
+        .contact-item i {
+            font-size: 50px;
+            margin-bottom: 10px;
+            color: var(--color-secundario);
+        }
+        
+        .contact-info {
+            font-size: 24px;
+            font-weight: bold;
+            text-decoration: none;
+            color: var(--color-secundario);
+        }
+
+        .polaroid-container {
+            position: absolute;
+            top: 20px;
+            right: 5%;
+            width: 250px;
+            transform: rotate(10deg);
+            z-index: 10;
+        }
+
+        .polaroid-card {
+            background-color: var(--color-acento);
+            padding: 15px 15px 50px 15px; 
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+            position: relative;
+        }
+
+        .polaroid-inner {
+            background-color: var(--color-principal);
+            color: var(--color-secundario);
+            text-align: center;
+            padding: 20px 10px;
+            transform: rotate(-5deg);
+        }
+
+        .polaroid-text {
+            font-size: 24px;
+            font-weight: bold;
+            letter-spacing: 5px;
+            margin: 0 0 10px 0;
+        }
+
+        .polaroid-number {
+            font-size: 18px;
+            letter-spacing: 2px;
+        }
+
+        .footer {
+            background-color: var(--color-principal);
+            color: var(--color-secundario);
+            display: flex;
+            justify-content: flex-start;
+            padding: 10px 10%;
+            align-items: center;
+            height: 50px;
+        }
+
+        .social-link {
+            color: var(--color-secundario);
+            text-decoration: none;
+            margin-right: 20px;
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+        }
+
+        .social-link i {
+            font-size: 22px;
+            margin-right: 8px;
+        }
+        
+        /* Responsive Básico */
+        @media (max-width: 900px) {
+            .polaroid-container {
+                display: none; 
+            }
+            .hero-section, .contact-section {
+                 padding: 50px 5%;
+            }
+            .contact-content {
+                grid-template-columns: 1fr; 
+                padding: 30px 20px;
+            }
+            .history-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <div class="logo-z">Z</div>
+        <h1 class="logo-text">MORENZ</h1>
+        
+        <nav class="nav-bar">
+            <a href="#inicio" class="nav-link">INICIO</a>
+            <a href="#morenz" class="nav-link">MORENZ</a>
+            <a href="#servicios" class="nav-link">SERVICIOS</a>
+            <a href="#portafolio" class="nav-link">PORTAFOLIO</a>
+            <a href="#contacto" class="nav-link">CONTACTO</a> 
+        </nav>
+    </header>
+
+    <section class="hero-section" id="inicio">
+        <div class="background-pattern"></div>
+        
+        <div class="hero-content">
+            <h2 class="section-title">Hola, bienvenidos a MORENZ.</h2>
+            
+            <p class="hero-text">
+                ¿Listo para ver tus ideas impresas con una nitidez impecable? MORENZ es tu socio en impresión,
+                ofreciendo una amplia gama de formatos con la más alta calidad: desde papelería profesional y
+                merchandising de marca, hasta tus fotos más preciadas.
+            </p>
+            
+            <p class="discount-text">
+                Regístrate y en tu primer pedido obtén un descuento del 10%
+            </p>
+            
+            <a href="#contacto" class="cta-button">Empieza ya!</a>
+        </div>
+        
+        <div class="polaroid-container">
+            <div class="polaroid-card">
+                <div class="polaroid-inner">
+                    <p class="polaroid-text">MORENZ</p>
+                    <p class="polaroid-number">477 876 4520</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="about-section" id="morenz">
+        
+        <h2 class="section-title">Nuestra Historia</h2>
+        
+        <div class="history-grid">
+            
+            <div class="history-text">
+                <p>
+                    MORENZ comenzó como un pequeño emprendimiento dedicado a la creación de regalos personalizados, con el objetivo inicial de ofrecer detalles creativos y hechos con dedicación para cada cliente. Se enfocaba en combinar el diseño con la personalización artesanal para transmitir emociones.
+                </p>
+                <p>
+                    Con el paso del tiempo, la demanda del mercado impulsó a MORENZ a evolucionar, profesionalizando su enfoque y ampliando su oferta de servicios.
+                </p>
+                <p>
+                    Gracias a la experiencia en diseño gráfico y la atención al cliente, MORENZ se transformó en un negocio de publicidad integral y una imprenta, capaz de ofrecer soluciones tanto en formato físico como digital.
+                </p>
+                <p>
+                    Actualmente, nos especializamos en la producción de material publicitario impreso (como tarjetas de presentación, flyers y etiquetas) y en la creación de campañas digitales (ADS) para fortalecer la imagen y presencia en línea de otras marcas. Esta evolución nos consolida como un negocio con visión creativa y estratégica, comprometido a ayudar a emprendedores a comunicar su identidad.
+                </p>
+            </div>
+            
+            <div class="data-box">
+                <div class="data-item">
+                    <div class="data-label">Ubicación Actual</div>
+                    <div class="data-value">León, GTO.</div>
+                </div>
+                <div class="data-item">
+                    <div class="data-label">Capacidad de Producción</div>
+                    <div class="data-value">Maquinaria Propia (Xerox, UV, Plotter)</div>
+                </div>
+                <div class="data-item">
+                    <div class="data-label">Público Principal</div>
+                    <div class="data-value">Emprendedores y Organizadores de Eventos</div>
+                </div>
+                <div class="data-item">
+                    <div class="data-label">Nuestros Canales</div>
+                    <div class="data-value">Físico y Digital (FB, IG, WA)</div>
+                </div>
+            </div>
+        </div>
+        
+    </section>
+
+    <section class="services-section" id="servicios">
+        
+        <h2 class="section-title">Servicios</h2>
+        
+        <div class="service-grid">
+            
+            <div class="service-card">
+                <div class="card-image-box">IMAGEN</div>
+                <h3 class="card-header">Impresiones y Maquila</h3>
+                <p class="card-description">
+                    Impresión digital, gran formato, papelería profesional (tarjetas, flyers, carteles), y maquila para otros negocios. Usamos equipos Xerox, plóter y UV de gran formato.
+                </p>
+                <div class="card-footer">MÁS DETALLES</div>
+            </div>
+            
+            <div class="service-card">
+                <div class="card-image-box">IMAGEN</div>
+                <h3 class="card-header">Branding e Identidad Visual</h3>
+                <p class="card-description">
+                    Creamos la identidad visual completa de tu marca: diseño de logotipos, branding, plantillas para redes y asesoría creativa para posicionar tu negocio.
+                </p>
+                <div class="card-footer">MÁS DETALLES</div>
+            </div>
+            
+            <div class="service-card">
+                <div class="card-image-box">IMAGEN</div>
+                <h3 class="card-header">Publicidad Digital (ADS)</h3>
+                <p class="card-description">
+                    Campañas de publicidad digital (ADS) en Meta (Facebook e Instagram) y estrategias de contenido para fortalecer tu presencia y atraer clientes locales.
+                </p>
+                <div class="card-footer">MÁS DETALLES</div>
+            </div>
+            
+            <div class="service-card">
+                <div class="card-image-box">IMAGEN</div>
+                <h3 class="card-header">Papelería para Eventos</h3>
+                <p class="card-description">
+                    Papelería creativa y personalizada para eventos (invitaciones, etiquetas, detalles personalizados), enfocada en un diseño estético y materiales de calidad.
+                </p>
+                <div class="card-footer">MÁS DETALLES</div>
+            </div>
+
+        </div>
+        
+    </section>
+
+    <section class="portfolio-section" id="portafolio">
+        <h2 class="section-title">Portafolio</h2>
+        
+        <div class="portfolio-grid">
+            
+            <a href="#" class="portfolio-item item-branding">
+                <div class="portfolio-overlay">Branding y Logotipos</div>
+            </a>
+            
+            <a href="#" class="portfolio-item item-tarjetas">
+                <div class="portfolio-overlay">Tarjetas de Presentación</div>
+            </a>
+            
+            <a href="#" class="portfolio-item item-papeleria">
+                <div class="portfolio-overlay">Papelería Corporativa</div>
+            </a>
+            
+            <a href="#" class="portfolio-item item-ads">
+                <div class="portfolio-overlay">Campañas ADS (Digital)</div>
+            </a>
+
+            <a href="#" class="portfolio-item item-eventos">
+                <div class="portfolio-overlay">Invitaciones y Eventos</div>
+            </a>
+            
+            <a href="#" class="portfolio-item item-granformato">
+                <div class="portfolio-overlay">Gran Formato (Rótulos)</div>
+            </a>
+            
+        </div>
+    </section>
+
+    <section class="contact-section" id="contacto">
+        <div class="background-pattern"></div>
+        
+        <h2 class="section-title">Contacto</h2>
+        
+        <div class="contact-content">
+            
+            <div class="contact-item">
+                <i class="fab fa-instagram"></i>
+                <span class="contact-label">Instagram</span>
+                <a href="https://instagram.com/morenz_mx" target="_blank" class="contact-info">morenz_mx</a>
+            </div>
+            
+            <div class="contact-item">
+                <i class="fab fa-facebook-f"></i>
+                <span class="contact-label">Facebook</span>
+                <a href="https://facebook.com/MORENZ" target="_blank" class="contact-info">MORENZ</a>
+            </div>
+
+            <div class="contact-item">
+                <i class="fab fa-whatsapp"></i>
+                <span class="contact-label">WhatsApp Business</span>
+                <a href="https://wa.me/524778764520" target="_blank" class="contact-info">477 876 4520</a>
+            </div>
+
+            <div class="contact-item">
+                <i class="fas fa-map-marker-alt"></i>
+                <span class="contact-label">Ubicación</span>
+                <span class="contact-info">Paseos del Molino, León, GTO.</span>
+            </div>
+            
+        </div>
+        
+    </section>
+
+    <footer class="footer">
+        <a href="https://instagram.com/morenz_mx" target="_blank" class="social-link">
+            <i class="fab fa-instagram"></i> morenz_mx
+        </a>
+        <a href="https://facebook.com/MORENZ" target="_blank" class="social-link">
+            <i class="fab fa-facebook-f"></i> MORENZ
+        </a>
+    </footer>
+
+</body>
+</html>
